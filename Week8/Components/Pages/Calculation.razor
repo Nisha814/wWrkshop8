@@ -1,0 +1,28 @@
+﻿@page "/calculator"
+
+<div class="calculator-container">
+    <h3>Calculator</h3>
+
+    <input type="number" class="calculator-input" @bind="num1" />
+    <input type="number" class="calculator-input" @bind="num2" />
+
+    <div class="button-group">
+        <button @onclick="Add">+</button>
+        <button @onclick="Subtract">−</button>
+        <button @onclick="Multiply">×</button>
+        <button @onclick="Divide">/</button>
+    </div>
+
+    <p class="result">Result: @result</p>
+</div>
+
+@code {
+    private double num1;
+    private double num2;
+    private double result;
+
+    private void Add() => result = num1 + num2;
+    private void Subtract() => result = num1 - num2;
+    private void Multiply() => result = num1 * num2;
+    private void Divide() => result = num2 != 0 ? num1 / num2 : 0;
+}

@@ -1,0 +1,49 @@
+﻿﻿@using MauiApp2.Models
+
+
+<h3>Food Menu</h3>
+
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="SortByName">
+        Sort by Name
+    </button>
+
+    <button class="btn btn-secondary" @onclick="SortByPrice">
+        Sort by Price
+    </button>
+</div>
+
+
+<div class="row">
+    @foreach (var item in items)
+    {
+        <div class="col-md-4 mb-3">
+            <ItemCard Name="@item.Name"
+                      Ingredients="@item.Ingredients"
+                      Price="@(Convert.ToDouble(item.Price))" />
+        </div>
+    }
+</div>
+
+@code {
+
+    List<Item> items = new List<Item>
+    {
+        new Item { Name = "Margherita Pizza", Ingredients = "Tomato sauce, mozzarella, basil", Price = 9.99m },
+        new Item { Name = "Chicken Burger", Ingredients = "Chicken patty, lettuce, mayo", Price = 7.99m },
+        new Item { Name = "Veggie Sandwich", Ingredients = "Cucumber, tomato, cheese", Price = 5.99m },
+        new Item { Name = "Pasta Alfredo", Ingredients = "Creamy sauce, mushrooms, parmesan", Price = 8.49m },
+        new Item { Name = "Caesar Salad", Ingredients = "Lettuce, croutons, dressing", Price = 6.49m }
+    };
+
+    void SortByName()
+    {
+
+        items = items.OrderBy(item => item.Name).ToList();
+    }
+    void SortByPrice()
+    {
+
+        items = items.OrderBy(item => item.Price).ToList();
+    }
+}

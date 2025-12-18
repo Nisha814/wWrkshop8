@@ -1,0 +1,32 @@
+﻿@page "/pro"
+@using MauiApp2.Models
+@using Week8.Components.Layout
+@using Week8.Components.Shared
+
+@layout MainLayout
+
+@code {
+    // Example static list. Replace with your actual data source if needed.
+    private List<Product> ProductList = new List<Product>
+    {
+        new Product { Name = "Laptop" },
+        new Product { Name = "Smartphone" },
+        new Product { Name = "Tablet" }
+    };
+}
+
+<h1>Products</h1>
+
+<!-- Task 1: Static List -->
+<ul class="list-group mb-4">
+    <li class="list-group-item">Laptop</li>
+    <li class="list-group-item">Smartphone</li>
+    <li class="list-group-item">Tablet</li>
+</ul>
+
+<!--  Task 2 -->
+@foreach (var product in ProductList)
+{
+    <ProductCard Product="product"></ProductCard>
+}
+
